@@ -337,13 +337,13 @@ p {
     font-weight: 300;
     color: rgba(255, 255, 255, 0.95);
     margin-bottom: var(--space-md);
-    line-height: 1.15;
+    line-height: 1.05;
     text-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
 }
 
 .hero-title-sub {
     display: block;
-    margin-top: 0.6em;
+    margin-top: 0;
 }
 
 .hero-desc {
@@ -395,11 +395,27 @@ p {
     margin-bottom: var(--space-sm);
     font-size: 1rem;
     line-height: 1.8;
-    padding: var(--space-md) var(--space-md) var(--space-md) calc(var(--space-md) + 2px);
-    background: rgba(164, 180, 148, 0.08);
-    border: 1px solid rgba(164, 180, 148, 0.35);
-    border-left: 3px solid var(--color-sage-soft);
-    border-radius: 10px;
+    padding: 0;
+    text-align: center;
+}
+
+/* Linka s kosočtvercem nad a pod citací */
+.intro-text p::before,
+.intro-text p::after {
+    content: "";
+    display: block;
+    height: 10px;
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect x='1.5' y='1.5' width='7' height='7' transform='rotate(45 5 5)' fill='%23A4B494'/%3E%3C/svg%3E") center / 10px 10px no-repeat,
+        linear-gradient(to right, rgba(164, 180, 148, 0.6) calc(50% - 14px), transparent calc(50% - 14px), transparent calc(50% + 14px), rgba(164, 180, 148, 0.6) calc(50% + 14px)) center / 100% 1px no-repeat;
+}
+
+.intro-text p::before {
+    margin-bottom: var(--space-md);
+}
+
+.intro-text p::after {
+    margin-top: var(--space-md);
 }
 
 .intro-text p:last-child {
@@ -418,12 +434,13 @@ p {
 
 .intro-card {
     padding: var(--space-sm) 0;
+    text-align: center;
 }
 
 .intro-card-icon {
     width: 80px;
     height: 120px;
-    margin-bottom: var(--space-sm);
+    margin: 0 auto var(--space-sm);
 }
 
 .intro-card-icon .logo-symbol {
@@ -601,22 +618,21 @@ p {
     display: block;
 }
 
-[data-panel="muzi"] .service-tag-title,
 [data-panel="muzi"] .step-number,
-[data-panel="zeny"] .service-tag-title,
-[data-panel="zeny"] .step-number,
-[data-panel="muzi"] .service-price-label,
-[data-panel="zeny"] .service-price-label,
+[data-panel="zeny"] .step-number {
+    color: #5a7548;
+}
+
 [data-panel="muzi"] .service-for-whom h4,
 [data-panel="zeny"] .service-for-whom h4 {
-    color: #5a7548;
+    color: var(--color-sage);
 }
 
 [data-panel="muzi"] .service-list li::before,
 [data-panel="zeny"] .service-list li::before,
 [data-panel="muzi"] .service-list-no li::before,
 [data-panel="zeny"] .service-list-no li::before {
-    background-color: #5a7548;
+    background-color: var(--color-sage);
     opacity: 1;
 }
 
@@ -639,12 +655,22 @@ p {
 
 .service-tag-title {
     display: block;
-    font-size: 2.2rem;
-    letter-spacing: 0.08em;
-    padding: 0.5rem 0;
-    text-align: center;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--color-text);
+    padding: 0;
+    text-align: left;
     border-radius: 0;
     background-color: transparent;
+}
+
+.service-section-label {
+    display: block;
+    margin-bottom: var(--space-xs);
 }
 
 .service-card-content h3 {
@@ -779,15 +805,29 @@ p {
     margin-top: var(--space-xl);
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: var(--space-md);
+    gap: 0;
 }
 
 .service-price-col {
     display: flex;
     flex-direction: column;
+    align-items: center;
+    text-align: center;
     gap: 0.3rem;
-    padding: var(--space-sm) var(--space-md);
-    border-left: 3px solid var(--color-sage);
+    padding: var(--space-xs) var(--space-md);
+}
+
+.service-price-col + .service-price-col {
+    border-left: 1px solid rgba(164, 180, 148, 0.5);
+}
+
+.service-price-col::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background-color: var(--color-sage);
+    transform: rotate(45deg);
+    margin-bottom: 0.5rem;
 }
 
 .service-price-label {
@@ -1034,7 +1074,7 @@ p {
 .service-hesitation-text {
     margin-top: var(--space-md);
     color: var(--color-text-light);
-    max-width: 700px;
+    max-width: none;
     font-size: 0.9rem;
 }
 
@@ -1099,7 +1139,7 @@ p {
 .celostni-heading {
     font-family: var(--font-sans);
     font-size: 1.6rem;
-    font-weight: 500;
+    font-weight: 400;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--color-sage);
@@ -2096,7 +2136,7 @@ a.contact-item:hover .contact-icon {
     margin: var(--space-sm) 0 var(--space-md);
     font-size: 0.9rem;
     font-family: inherit;
-    color: var(--color-sage);
+    color: var(--color-text-soft);
     cursor: pointer;
     letter-spacing: 0.05em;
     text-decoration: underline;
@@ -2141,7 +2181,7 @@ a.contact-item:hover .contact-icon {
     margin: var(--space-sm) auto var(--space-md);
     font-size: 0.9rem;
     font-family: inherit;
-    color: var(--color-sage);
+    color: var(--color-text-soft);
     cursor: pointer;
     letter-spacing: 0.05em;
     text-decoration: underline;
@@ -2434,8 +2474,7 @@ a.contact-item:hover .contact-icon {
     }
 
     .service-tag-title {
-        font-size: 1.5rem;
-        padding: 0.4rem 1rem;
+        padding: 0;
     }
 
     .service-card-content {
@@ -2453,9 +2492,17 @@ a.contact-item:hover .contact-icon {
 
     /* Price row — stack */
     .service-price {
-        grid-template-columns: 1fr;
-        gap: var(--space-sm);
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
         margin-top: var(--space-lg);
+    }
+
+    .service-price-col {
+        padding: var(--space-xs) var(--space-sm);
+    }
+
+    .service-price-amount {
+        font-size: 1.2rem;
     }
 
     /* "Pro koho" — stack */
@@ -2605,5 +2652,391 @@ a.contact-item:hover .contact-icon {
 
     .space-gallery {
         grid-template-columns: 1fr;
+    }
+}
+
+/* --- Fotka prostoru pod kontakty, storno vpravo, Stále váháš přes celou šířku --- */
+.storno-section .storno-hesitation-grid {
+    align-items: stretch;
+}
+
+.storno-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    background-color: var(--color-bg-deep);
+}
+
+.storno-section .booking-policy {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.storno-section .booking-policy > :first-child {
+    margin-top: 0;
+}
+
+.storno-section .booking-policy p {
+    line-height: 1.85;
+}
+
+.storno-section .service-hesitation {
+    margin-top: var(--space-xl);
+}
+
+@media (max-width: 768px) {
+    .storno-section .booking-policy {
+        display: block;
+    }
+
+    .storno-section .storno-photo {
+        order: 2;
+    }
+
+    .storno-section .booking-policy > :first-child {
+        margin-top: var(--space-md);
+    }
+
+    .storno-section .service-hesitation {
+        margin-top: var(--space-lg);
+    }
+}
+
+/* --- Waiting list – vyskakovací okno --- */
+.wl-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    background: rgba(30, 22, 14, 0.45);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.wl-overlay[hidden] {
+    display: none;
+}
+
+.wl-overlay.is-open {
+    opacity: 1;
+}
+
+.wl-modal {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    max-height: calc(100vh - 2.5rem);
+    overflow-y: auto;
+    background: var(--color-bg);
+    border-radius: 16px;
+    padding: var(--space-lg) var(--space-lg) var(--space-md);
+    text-align: center;
+    transform: translateY(12px);
+    transition: transform 0.3s ease;
+}
+
+.wl-overlay.is-open .wl-modal {
+    transform: none;
+}
+
+.wl-close {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.8rem;
+    width: 44px;
+    height: 44px;
+    background: none;
+    border: none;
+    font-size: 1.9rem;
+    line-height: 1;
+    color: var(--color-text-soft);
+    cursor: pointer;
+}
+
+.wl-close:hover {
+    color: var(--color-text);
+}
+
+.wl-modal:focus {
+    outline: none;
+}
+
+.wl-close:focus {
+    outline: none;
+}
+
+.wl-close:focus-visible,
+.wl-submit:focus-visible,
+.wl-later:focus-visible {
+    outline: 2px solid var(--color-sage);
+    outline-offset: 2px;
+}
+
+.wl-title {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(1.7rem, 4vw, 2.2rem);
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: var(--color-text);
+    margin: 0.25rem 0 0;
+}
+
+.wl-divider {
+    height: 10px;
+    margin: var(--space-sm) 0;
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect x='1.5' y='1.5' width='7' height='7' transform='rotate(45 5 5)' fill='%23A4B494'/%3E%3C/svg%3E") center / 10px 10px no-repeat,
+        linear-gradient(to right, transparent 15%, rgba(164, 180, 148, 0.6) 15%, rgba(164, 180, 148, 0.6) calc(50% - 14px), transparent calc(50% - 14px), transparent calc(50% + 14px), rgba(164, 180, 148, 0.6) calc(50% + 14px), rgba(164, 180, 148, 0.6) 85%, transparent 85%) center / 100% 1px no-repeat;
+}
+
+.wl-text {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: var(--color-text-soft);
+    margin: 0 0 var(--space-md);
+}
+
+.wl-form {
+    text-align: left;
+}
+
+.wl-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-soft);
+    margin-bottom: 0.3rem;
+}
+
+.wl-input {
+    width: 100%;
+    font: inherit;
+    font-size: 16px;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-white);
+    color: var(--color-text);
+}
+
+.wl-input:focus {
+    outline: none;
+    border-color: var(--color-sage);
+}
+
+.wl-consent {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    margin: var(--space-sm) 0;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--color-text-muted);
+    cursor: pointer;
+}
+
+.wl-consent input {
+    margin-top: 0.2rem;
+    accent-color: var(--color-sage);
+    flex: none;
+}
+
+.wl-submit {
+    display: block;
+    width: 100%;
+    padding: 0.9rem 1.5rem;
+    background: var(--color-bg-deep);
+    border: none;
+    color: var(--color-text);
+    font: inherit;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background var(--transition);
+}
+
+.wl-submit:hover {
+    background: var(--color-border);
+}
+
+.wl-submit:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.wl-error {
+    margin-top: var(--space-xs);
+    font-size: 0.8rem;
+    color: #9b3b2e;
+    text-align: center;
+}
+
+.wl-later {
+    margin-top: var(--space-sm);
+    background: none;
+    border: none;
+    font: inherit;
+    font-size: 0.85rem;
+    color: var(--color-text-soft);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+    padding: 0.5rem;
+}
+
+.wl-success-title {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    color: var(--color-text);
+    margin: var(--space-sm) 0;
+}
+
+@media (max-width: 600px) {
+    .wl-modal {
+        padding: var(--space-md) 1.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wl-overlay,
+    .wl-modal {
+        transition: none;
+    }
+}
+
+.wl-note {
+    margin: var(--space-xs) 0 0;
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+    text-align: center;
+}
+
+.wl-content .wl-text:first-child {
+    margin-bottom: 0.6rem;
+}
+
+.wl-title {
+    font-size: clamp(1.5rem, 3.5vw, 1.9rem);
+}
+
+.wl-modal {
+    padding-top: var(--space-md);
+}
+
+.wl-later {
+    margin-top: 0.4rem;
+}
+
+@media (max-width: 600px) {
+    .wl-text {
+        font-size: 0.9rem;
+        line-height: 1.65;
+    }
+}
+
+.wl-content .wl-text {
+    margin-bottom: 0.6rem;
+}
+
+.wl-content .wl-text:last-of-type {
+    margin-bottom: var(--space-md);
+}
+
+/* --- Kosočtverečky místo koleček u odrážek --- */
+.service-list li::before {
+    width: 5px;
+    height: 5px;
+    border-radius: 0;
+    top: 0.62rem;
+    left: 1px;
+    transform: rotate(45deg);
+}
+
+[data-panel] .service-list-no li::before {
+    box-sizing: border-box;
+    width: 6px;
+    height: 6px;
+    left: 0;
+    top: 0.58rem;
+    background-color: transparent;
+    border: 1px solid var(--color-sage);
+}
+
+/* --- Kosočtverečky i u „Na co se můžeš těšit“ a „Co neočekávej“ --- */
+.expectations-yes li::before {
+    width: 5px;
+    height: 5px;
+    border-radius: 0;
+    top: 0.66rem;
+    left: 1px;
+    transform: rotate(45deg);
+    background-color: var(--color-sage);
+}
+
+.expectations-no li::before {
+    content: '';
+    box-sizing: border-box;
+    width: 6px;
+    height: 6px;
+    top: 0.62rem;
+    left: 0;
+    transform: rotate(45deg);
+    background-color: transparent;
+    border: 1px solid var(--color-sage);
+}
+
+/* --- „Stále váháš, jestli“ – kosočtverečky jako u ceny --- */
+.service-hesitation-grid {
+    gap: 0;
+    align-items: stretch;
+}
+
+.service-hesitation-left,
+.service-hesitation-right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    border-left: none;
+    padding: var(--space-xs) var(--space-md);
+}
+
+.service-hesitation-right {
+    border-left: 1px solid rgba(164, 180, 148, 0.5);
+}
+
+.service-hesitation-left::before,
+.service-hesitation-right::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background-color: var(--color-sage);
+    transform: rotate(45deg);
+    margin-bottom: 0.75rem;
+    flex: none;
+}
+
+@media (max-width: 768px) {
+    .service-hesitation-grid {
+        gap: var(--space-md);
+    }
+
+    .service-hesitation-right {
+        border-left: none;
+    }
+
+    .service-hesitation-left,
+    .service-hesitation-right {
+        padding: 0;
     }
 }
