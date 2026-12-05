@@ -589,14 +589,15 @@
     <script>
     (function () {
         var KEY = 'rot_waitlist';
-        var DAYS = 14;
         var overlay = document.getElementById('wlOverlay');
         if (!overlay) return;
         function read() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
         function save(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
         var st = read();
         var force = location.hash === '#waiting-list';
-        if (!force && st && (st.joined || (Date.now() - st.closed) < DAYS * 864e5)) return;
+        var closedNow = false;
+        try { closedNow = sessionStorage.getItem(KEY + '_closed') === '1'; } catch (e) {}
+        if (!force && ((st && st.joined) || closedNow)) return;
         var lastFocus = null;
         function open() {
             lastFocus = document.activeElement;
@@ -610,7 +611,7 @@
             document.body.style.overflow = '';
             setTimeout(function () { overlay.hidden = true; }, 300);
             var cur = read();
-            if (!cur || !cur.joined) save({ closed: Date.now() });
+            if (!cur || !cur.joined) { try { sessionStorage.setItem(KEY + '_closed', '1'); } catch (e) {} }
             if (lastFocus && lastFocus.focus) lastFocus.focus();
         }
         document.getElementById('wlClose').addEventListener('click', close);
